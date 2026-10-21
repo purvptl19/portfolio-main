@@ -1,0 +1,60 @@
+/* ===================================
+   Projects, filters, timeline & tags
+   =================================== */
+.project-filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 3rem; }
+.filter-btn { padding: .55rem 1.2rem; font: 500 .85rem var(--font-mono); cursor: pointer; background: transparent; color: var(--color-text-primary);
+    border: 1.5px solid var(--color-border); border-radius: 999px; transition: all .3s var(--ease); }
+.filter-btn:hover { border-color: var(--ember); color: var(--ember); transform: translateY(-3px); }
+.filter-btn.active { background: var(--ink); color: var(--lime); border-color: var(--ink); }
+.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+.project-card { background: var(--card-bg); border: 1.5px solid var(--ink); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-hard);
+    transition: transform .4s var(--ease), box-shadow .4s var(--ease); animation: pop-in .6s var(--ease); }
+body.dark-mode .project-card { border-color: var(--color-border); }
+.project-card:hover { transform: translate(-4px, -4px) rotate(-.6deg); box-shadow: 10px 10px 0 var(--ember); }
+.project-card.hidden { display: none; }
+@keyframes pop-in { from { opacity: 0; transform: scale(.92) translateY(20px); } to { opacity: 1; transform: none; } }
+.project-thumbnail { position: relative; height: 190px; display: grid; place-items: center; overflow: hidden; border-bottom: 1.5px solid var(--ink); }
+.project-thumbnail-gradient { position: absolute; inset: 0; background: linear-gradient(135deg, var(--ember), var(--plum)); transition: transform .8s var(--ease); }
+.project-card:hover .project-thumbnail-gradient { transform: scale(1.15) rotate(3deg); }
+.project-thumbnail-icon { position: relative; font-size: 3.5rem; color: #fff; transition: transform .5s var(--ease); }
+.project-card:hover .project-thumbnail-icon { transform: scale(1.2) rotate(-8deg); }
+.project-thumbnail-logo { position: relative; max-height: 80px; max-width: 70%; transition: transform .5s var(--ease); }
+.project-card:hover .project-thumbnail-logo { transform: scale(1.1); }
+.project-status { position: absolute; top: 1rem; right: 1rem; padding: .25rem .8rem; font: 600 .7rem var(--font-mono); text-transform: uppercase; letter-spacing: .1em;
+    background: var(--lime); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 999px; }
+.project-content { padding: 1.7rem; }
+.project-header { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .8rem; }
+.project-title { font-size: 1.35rem; } .project-duration { font: 400 .75rem var(--font-mono); color: var(--color-text-tertiary); white-space: nowrap; }
+.project-description { font-size: .95rem; margin-bottom: 1rem; }
+.project-features { list-style: none; margin-bottom: 1.2rem; }
+.project-feature { display: flex; gap: .6rem; font-size: .9rem; color: var(--color-text-secondary); margin-bottom: .35rem; }
+.project-feature i { color: var(--ember); margin-top: .35rem; font-size: .75rem; }
+.project-tech, .timeline-tech { display: flex; flex-wrap: wrap; gap: .45rem; }
+.tech-tag { padding: .22rem .75rem; font: 500 .75rem var(--font-mono); border-radius: 8px; background: var(--color-bg-tertiary); border: 1px solid var(--color-border); transition: all .25s var(--ease); }
+.tech-tag:hover { background: var(--lime); color: var(--ink); border-color: var(--ink); transform: translateY(-2px) rotate(-2deg); }
+.project-links { display: flex; gap: .7rem; margin-top: 1.4rem; }
+.project-link { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1.1rem; font: 600 .85rem var(--font-primary); border-radius: 999px; border: 1.5px solid var(--ink); transition: all .3s var(--ease); }
+.project-link-primary { background: var(--ink); color: var(--paper); } .project-link-primary:hover { background: var(--ember); border-color: var(--ember); transform: translateY(-3px); }
+.project-link-secondary:hover { background: var(--lime); color: var(--ink); transform: translateY(-3px); }
+
+/* ---------- Timeline (Education) ---------- */
+.experience-content { max-width: 880px; }
+.timeline { position: relative; padding-left: 3.2rem; }
+.timeline::before { content: ''; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 3px; border-radius: 3px;
+    background: repeating-linear-gradient(to bottom, var(--ember) 0 10px, transparent 10px 18px); }
+.timeline-item { position: relative; margin-bottom: 2.5rem; } .timeline-item:last-child { margin-bottom: 0; }
+.timeline-dot { position: absolute; left: -3.2rem; top: 1.7rem; width: 26px; height: 26px; border-radius: 50%; background: var(--color-bg-secondary); border: 3px solid var(--ember); z-index: 2; transition: transform .4s var(--ease); }
+.timeline-item:hover .timeline-dot { transform: scale(1.3); background: var(--lime); }
+.timeline-dot.active { background: var(--ember); animation: pulse-dot 1.8s infinite; }
+.timeline-card { position: relative; padding: 1.8rem 2rem; background: var(--card-bg); border: 1.5px solid var(--ink); border-radius: 22px; box-shadow: var(--shadow-hard); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+body.dark-mode .timeline-card { border-color: var(--color-border); }
+.timeline-card::before { content: ''; position: absolute; left: -10px; top: 1.9rem; width: 18px; height: 18px; background: var(--card-bg); border-left: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg); }
+body.dark-mode .timeline-card::before { border-color: var(--color-border); }
+.timeline-card:hover { transform: translateX(8px); box-shadow: 10px 10px 0 var(--ember); }
+.timeline-role { font-size: 1.45rem; margin-bottom: .2rem; }
+.timeline-company { font: italic 400 1.25rem var(--font-serif); color: var(--ember); margin-bottom: .8rem; }
+.timeline-meta { display: flex; flex-wrap: wrap; gap: 1.2rem; font: 400 .8rem var(--font-mono); color: var(--color-text-secondary); margin-bottom: 1rem; }
+.timeline-meta i { color: var(--ember); margin-right: .4rem; }
+.timeline-description { list-style: none; margin-bottom: 1rem; }
+.timeline-description li { position: relative; padding-left: 1.4rem; margin-bottom: .4rem; font-size: .95rem; color: var(--color-text-secondary); }
+.timeline-description li::before { content: '→'; position: absolute; left: 0; color: var(--ember); font-weight: 700; }

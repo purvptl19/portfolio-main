@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Purv Patel - Computer Science student specializing in Advanced Java (Servlets, JSP, JDBC, Spring-Boot) and Oracle Database (SQL, PL/SQL).">
+    <meta name="keywords" content="Advanced Java, JSP, JDBC, Spring-Boot, Oracle Database, SQL, PL/SQL, Purv Patel">
+    <meta name="author" content="Purv Patel">
+
+    
+    <title>Purv Patel -  Java & Oracle Student</title>
+    
+    <!-- Favicon -->
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/projects.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="#home" class="logo">
+                    <span class="logo-text">Purv</span>
+                    <span class="logo-dot">.</span>
+                </a>
+                
+                <div class="nav-menu" id="navMenu">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#skills" class="nav-link">Skills</a>
+                    <a href="#learning" class="nav-link">Learning</a>
+                </div>
+                
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Overlay -->
+    <div class="nav-overlay" id="navOverlay"></div>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-particles">
+            <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <p class="hero-greeting reveal">Hello, I'm</p>
+                    <h1 class="hero-title reveal">Purv Patel</h1>
+                    <h2 class="hero-subtitle reveal">
+                        <span class="typed-text" id="typedText"></span><span class="cursor">|</span>
+                    </h2>
+                    <p class="hero-description reveal">
+                        A computer science student focused on <strong>Advanced Java</strong>
+                        &ndash; Servlets, JSP, JDBC and Spring-Boot &ndash; and <strong>Oracle Database</strong>.
+                        I learn how to build secure, database-driven web applications architecture
+                        and efficient SQL / PL/SQL.
+                    </p>
+                    <div class="hero-stats reveal">
+                        <div class="stat-item"><div class="stat-number" data-target="2">0</div><div class="stat-label">Core Technologies</div></div>
+                        <div class="stat-item"><div class="stat-number" data-target="10">0</div><div class="stat-label">Advanced Topics</div></div>
+                        <div class="stat-item"><div class="stat-number" data-target="16">0</div><div class="stat-label">Skills &amp; Tools</div></div>
+                    </div>
+                    <div class="hero-social reveal">
+                        <a href="https://github.com/purvptl19" target="_blank" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/purv-patel-197863399?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="patelpurv29939@gmail.com" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator"><a href="#about" aria-label="Scroll down"><i class="fas fa-chevron-down"></i></a></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">About Me</h2>
+                <p class="section-subtitle">Get to know me better</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text reveal-left">
+                    <h3 class="about-heading">Student Developer Mastering Advanced Java &amp; Oracle</h3>
+                    <p class="about-paragraph">
+                        I'm <strong>Purv Patel</strong>, a student who enjoys building web applications on the Java platform.
+                        Beyond core Java, I study <strong>Advanced Java</strong> &ndash; <strong>Servlets, JSP, JDBC, Filters,
+                        and Spring-Boot</strong> &ndash; to create dynamic, server-side applications.
+                    </p>
+                    <p class="about-paragraph">
+                        On the data side I work with <strong>Oracle Database</strong>: SQL, PL/SQL stored procedures,
+                        functions, cursors, packages and triggers, plus schema design and query optimisation.
+                    </p>
+                    <p class="about-paragraph">
+                        I'm looking for <strong>internships and entry-level opportunities</strong> where I can apply
+                        Java EE and Oracle skills on real projects.
+                    </p>
+                    <div class="about-highlights stagger-children">
+                        <div class="highlight-item reveal"><i class="fas fa-check-circle"></i><span>Servlets, JSP &amp; Spring-Boot</span></div>
+                        <div class="highlight-item reveal"><i class="fas fa-check-circle"></i><span>JDBC </span></div>
+                        <div class="highlight-item reveal"><i class="fas fa-check-circle"></i><span>Oracle SQL &amp; PL/SQL</span></div>
+                        <div class="highlight-item reveal"><i class="fas fa-check-circle"></i><span>Database Design &amp; Tuning</span></div>
+                    </div>
+                </div>
+                <div class="about-info reveal-right">
+                    <div class="info-card">
+                        <h4 class="info-title">Personal Info</h4>
+                        <div class="info-list">
+                            <div class="info-item"><span class="info-label">Name:</span><span class="info-value">Purv Patel</span></div>
+                            <div class="info-item"><span class="info-label">Status:</span><span class="info-value">Student</span></div>
+                            <div class="info-item"><span class="info-label">Focus:</span><span class="info-value">Java &amp; Oracle Database</span></div>
+                            <div class="info-item"><span class="info-label">Availability:</span><span class="info-value status-available">Open to Internships</span></div>
+                            <div class="info-item"><span class="info-label">Languages:</span><span class="info-value">English, Hindi, Gujarati</span></div>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <h4 class="info-title">Education</h4>
+                        <div class="education-item">
+                            <div class="education-degree">Computer Science / IT (Pursuing)</div>
+                            <div class="education-school">Department of Computer Science /  Hemchandracharya North Gujarat University, Patan</div>
+                            <div class="education-year">Expected Graduation: 2026</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills section section-alt">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Technical Skills</h2>
+                <p class="section-subtitle">Technologies and tools I am learning and using</p>
+            </div>
+            <div class="skills-grid stagger-children">
+                <div class="skill-category reveal">
+                    <div class="category-icon"><i class="fas fa-mug-hot"></i></div>
+                    <h3 class="category-title">Java</h3>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <div class="skill-header"><span class="skill-name">Java OOPS</span><span class="skill-level">Proficient</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="78%"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header"><span class="skill-name">Spring-Boot</span><span class="skill-level">Proficient</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="78%"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header"><span class="skill-name">JSP Server</span><span class="skill-level">Intermediate</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="68%"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header"><span class="skill-name">Sessions, Cookies & Filters</span><span class="skill-level">Intermediate</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="70%"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category reveal">
+                    <div class="category-icon"><i class="fas fa-database"></i></div>
+                    <h3 class="category-title">Oracle Database</h3>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <div class="skill-header"><span class="skill-name">Database</span><span class="skill-level">Proficient</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="82%"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header"><span class="skill-name">PL/SQL </span><span class="skill-level">Intermediate</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="72%"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header"><span class="skill-name">SQL Queries</span><span class="skill-level">Intermediate</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="68%"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header"><span class="skill-name">Database Design</span><span class="skill-level">Learning</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="52%"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category reveal">
+                    <div class="category-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+                    <h3 class="category-title">Tools & Web Basics</h3>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <div class="skill-header"><span class="skill-name">Apache Tomcat</span><span class="skill-level">Intermediate</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="70%"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header"><span class="skill-name">Maven</span><span class="skill-level">Intermediate</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="62%"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header"><span class="skill-name">HTML, CSS & JavaScript</span><span class="skill-level">Intermediate</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="65%"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header"><span class="skill-name">Git & GitHub</span><span class="skill-level">Intermediate</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="65%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tech-badges stagger-children reveal">
+                <span class="tech-badge">Core Java</span><span class="tech-badge">Servlets</span>
+                <span class="tech-badge">JSP</span><span class="tech-badge">JDBC</span>
+                <span class="tech-badge">Spring</span><span class="tech-badge">Maven</span>
+                <span class="tech-badge">Apache Tomcat</span><span class="tech-badge">Oracle Database</span>
+                <span class="tech-badge">SQL</span><span class="tech-badge">PL/SQL</span>
+                <span class="tech-badge">Oracle Database</span><span class="tech-badge">HTML</span>
+                <span class="tech-badge">CSS</span>
+                <span class="tech-badge">JavaScript</span><span class="tech-badge">Git</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Section -->
+    <section id="learning" class="experience section section-alt">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Learning Journey</h2>
+                <p class="section-subtitle">How I'm growing as a developer</p>
+            </div>
+            <div class="experience-content">
+                <div class="timeline">
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot active"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-header">
+                                <h3 class="timeline-role">Advanced Java &amp; Oracle Student</h3>
+                                <div class="timeline-company">Department of Computer Science /  Hemchandracharya North Gujarat University, Patan</div>
+                                <div class="timeline-meta"><span><i class="fas fa-calendar"></i>2026 &ndash; Present</span></div>
+                            </div>
+                            <ul class="timeline-description">
+                                <li>Building dynamic web pages using Servlets and JSP </li>
+                                <li>Managing state with sessions, cookies, request dispatching and filters</li>
+                                <li>Connecting to Oracle using JDBC, PreparedStatement, connection handling and the DAO pattern</li>
+                                <li>Mapping objects to tables with Hibernate / JPA annotations and HQL</li>
+                                <li>Writing Oracle SQL (joins, subqueries, analytic functions) and PL/SQL procedures, cursors and triggers</li>
+                                <li>Deploying web applications on Apache Tomcat and managing builds with Maven</li>
+                            </ul>
+                            <div class="timeline-tech"><span class="tech-tag">Servlets</span><span class="tech-tag">JSP</span><span class="tech-tag">JDBC</span><span class="tech-tag">Spring</span><span class="tech-tag">Oracle DB</span><span class="tech-tag">PL/SQL</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#home" class="logo"><span class="logo-text">Purv</span><span class="logo-dot">.</span></a>
+                    <p>Student developer focused on Advanced Java and Oracle Database. Learning, building and improving every day.</p>
+                    <div class="footer-social">
+                        <a href="https://github.com/purvptl19" target="_blank" class="footer-social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/purv-patel-197863399?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="footer-social-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="mailto:patelpurv29939@gmail.com" class="footer-social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="#home" class="footer-link"><i class="fas fa-chevron-right"></i> Home</a>
+                        <a href="#about" class="footer-link"><i class="fas fa-chevron-right"></i> About</a>
+                        <a href="#skills" class="footer-link"><i class="fas fa-chevron-right"></i> Skills</a>
+                        <a href="#learning" class="footer-link"><i class="fas fa-chevron-right"></i> Learning</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Tech Stack</h4>
+                    <div class="footer-links">
+                        <a href="#skills" class="footer-link"><i class="fas fa-chevron-right"></i> Servlets &amp; JSP</a>
+                        <a href="#skills" class="footer-link"><i class="fas fa-chevron-right"></i> JDBC &amp; Spring-Boot</a>
+                        <a href="#skills" class="footer-link"><i class="fas fa-chevron-right"></i> Oracle SQL</a>
+                        <a href="#skills" class="footer-link"><i class="fas fa-chevron-right"></i> PL/SQL</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 <span>Purv Patel</span>. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>
