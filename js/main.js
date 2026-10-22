@@ -1,237 +1,365 @@
 // ===================================
-// Portfolio JavaScript — "Ink & Ember"
+// Portfolio JavaScript — Enhanced
 // ===================================
-document.addEventListener('DOMContentLoaded', () => {
-    const $ = (s, r = document) => r.querySelector(s);
-    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    // ---------- Scroll reveal ----------
+document.addEventListener('DOMContentLoaded', function () {
+
+    // ===================================
+    // Scroll Reveal Animation System
+    // ===================================
+
     const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-            if (e.isIntersecting) { e.target.classList.add('revealed'); revealObserver.unobserve(e.target); }
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                // Don't unobserve — allows re-trigger if needed, but we keep it one-shot for perf:
+                revealObserver.unobserve(entry.target);
+            }
         });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    $$('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => revealObserver.observe(el));
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
+    });
 
-    // ---------- Scroll progress bar ----------
-    const progress = document.createElement('div');
-    progress.className = 'scroll-progress';
-    document.body.appendChild(progress);
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+        revealObserver.observe(el);
+    });
 
-    // ---------- Cursor spotlight ----------
-    if (finePointer && !reduceMotion) {
-        let raf = null;
-        window.addEventListener('pointermove', (e) => {
-            if (raf) return;
-            raf = requestAnimationFrame(() => {
-                document.documentElement.style.setProperty('--mx', e.clientX + 'px');
-                document.documentElement.style.setProperty('--my', e.clientY + 'px');
-                raf = null;
-            });
-        });
-    }
+    // ===================================
+    // Typing Effect
+    // ===================================
 
-    // ---------- Text scramble (hero title) ----------
-    class Scramble {
-        constructor(el) { this.el = el; this.chars = '!<>-_\\/[]{}—=+*^?#________'; }
-        run(finalText) {
-            return new Promise(resolve => {
-                const len = finalText.length;
-                const queue = [...finalText].map((to, i) => ({
-                    to, start: Math.floor(Math.random() * 20), end: 20 + Math.floor(Math.random() * 25) + i, char: ''
-                }));
-                let frame = 0;
-                const tick = () => {
-                    let out = '', done = 0;
-                    queue.forEach(q => {
-                        if (frame >= q.end) { done++; out += q.to; }
-                        else if (frame >= q.start) {
-                            if (!q.char || Math.random() < 0.28) q.char = this.chars[Math.floor(Math.random() * this.chars.length)];
-                            out += q.to === ' ' ? ' ' : q.char;
-                        } else out += q.to === ' ' ? ' ' : '';
-                    });
-                    this.el.textContent = out;
-                    if (done === len) return resolve();
-                    frame++; requestAnimationFrame(tick);
-                };
-                tick();
-            });
+    const typedElement = document.getElementById('typedText');
+    if (typedElement) {
+        const phrases = [
+            'Advanced Java Learner',
+            'Servlets, JSP & Hibernate',
+            'Oracle SQL & PL/SQL',
+            'Computer Science Student'
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typeSpeed = 80;
+
+        function typeText() {
+            const currentPhrase = phrases[phraseIndex];
+
+            if (isDeleting) {
+                typedElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+                typeSpeed = 40;
+            } else {
+                typedElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+                typeSpeed = 80;
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                typeSpeed = 2000; // Pause at end
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typeSpeed = 400; // Pause before next word
+            }
+
+            setTimeout(typeText, typeSpeed);
         }
-    }
-    const heroTitle = $('.hero-title');
-    if (heroTitle && !reduceMotion) {
-        const text = heroTitle.textContent.trim();
-        heroTitle.style.minHeight = heroTitle.offsetHeight + 'px';
-        setTimeout(() => new Scramble(heroTitle).run(text), 350);
-        heroTitle.addEventListener('mouseenter', () => new Scramble(heroTitle).run(text));
+
+        setTimeout(typeText, 1000);
     }
 
-    // ---------- Typing effect ----------
-    const typedEl = $('#typedText');
-    if (typedEl) {
-        const phrases = (typedEl.getAttribute('data-phrases') || 'Student').split('|').filter(Boolean);
-        let p = 0, c = 0, deleting = false;
-        const type = () => {
-            const word = phrases[p];
-            c += deleting ? -1 : 1;
-            typedEl.textContent = word.substring(0, c);
-            let delay = deleting ? 35 : 75 + Math.random() * 50;
-            if (!deleting && c === word.length) { delay = 1900; deleting = true; }
-            else if (deleting && c === 0) { deleting = false; p = (p + 1) % phrases.length; delay = 350; }
-            setTimeout(type, delay);
-        };
-        setTimeout(type, 1200);
+    // ===================================
+    // Counter Animation
+    // ===================================
+
+    const counters = document.querySelectorAll('.stat-number[data-target]');
+    let countersAnimated = false;
+
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !countersAnimated) {
+                countersAnimated = true;
+                animateCounters();
+                counterObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    if (counters.length > 0) {
+        counterObserver.observe(counters[0].closest('.hero-stats'));
     }
 
-    // ---------- Counters ----------
-    const counters = $$('.stat-number[data-target]');
-    if (counters.length) {
-        const co = new IntersectionObserver((entries) => {
-            if (!entries[0].isIntersecting) return;
-            co.disconnect();
-            counters.forEach(el => {
-                const target = parseInt(el.dataset.target, 10) || 0;
-                const t0 = performance.now(), dur = 1800;
-                const step = (now) => {
-                    const k = Math.min((now - t0) / dur, 1);
-                    // ease-out-expo
-                    const eased = k === 1 ? 1 : 1 - Math.pow(2, -10 * k);
-                    el.textContent = Math.round(eased * target) + '+';
-                    if (k < 1) requestAnimationFrame(step);
-                };
-                requestAnimationFrame(step);
-            });
-        }, { threshold: 0.5 });
-        co.observe(counters[0].closest('.hero-stats'));
+    function animateCounters() {
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            const duration = 1500;
+            const startTime = performance.now();
+
+            function updateCounter(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                // Ease out cubic
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                const current = Math.round(easeOut * target);
+                counter.textContent = current + '+';
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                }
+            }
+
+            requestAnimationFrame(updateCounter);
+        });
     }
 
-    // ---------- Skill bars ----------
-    const bars = $$('.skill-progress[data-width]');
-    const barObs = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-            if (!e.isIntersecting) return;
-            const bar = e.target;
-            const delay = (bar.closest('.skill-item')?.offsetTop || 0) / 6;
-            setTimeout(() => { bar.style.width = bar.dataset.width; }, delay);
-            barObs.unobserve(bar);
+    // ===================================
+    // Skill Bars Animation
+    // ===================================
+
+    const skillBars = document.querySelectorAll('.skill-progress[data-width]');
+
+    const skillObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const bar = entry.target;
+                const targetWidth = bar.getAttribute('data-width');
+                // Start from 0 and animate to target
+                bar.style.width = '0%';
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        bar.style.width = targetWidth;
+                    });
+                });
+                skillObserver.unobserve(bar);
+            }
         });
     }, { threshold: 0.3 });
-    bars.forEach(b => { b.style.width = '0%'; barObs.observe(b); });
 
-    // ---------- Mobile menu ----------
-    const mobileToggle = $('#mobileToggle'), navMenu = $('#navMenu'), navOverlay = $('#navOverlay');
-    const setMenu = (open) => {
-        mobileToggle?.classList.toggle('active', open);
-        navMenu?.classList.toggle('active', open);
-        navOverlay?.classList.toggle('active', open);
-        document.body.style.overflow = open ? 'hidden' : '';
-    };
-    mobileToggle?.addEventListener('click', () => setMenu(!navMenu.classList.contains('active')));
-    navOverlay?.addEventListener('click', () => setMenu(false));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-    const navLinks = $$('.nav-link');
-    navLinks.forEach(l => l.addEventListener('click', () => setMenu(false)));
-
-    // ---------- Scroll handler ----------
-    const navbar = $('#navbar'), backToTop = $('#backToTop'), sections = $$('section[id]');
-    let ticking = false;
-    const onScroll = () => {
-        const y = window.scrollY;
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-        navbar.classList.toggle('scrolled', y > 50);
-        backToTop?.classList.toggle('visible', y > 500);
-        let current = '';
-        sections.forEach(s => { if (y >= s.offsetTop - 220) current = s.id; });
-        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href').slice(1) === current));
-        ticking = false;
-    };
-    window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
-    onScroll();
-    backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-    // ---------- Theme (respects OS preference on first visit) ----------
-    const themeToggle = $('#themeToggle'), icon = themeToggle.querySelector('i');
-    const applyTheme = (dark) => {
-        document.body.classList.toggle('dark-mode', dark);
-        icon.className = dark ? 'fas fa-sun' : 'fas fa-moon';
-    };
-    let saved = null;
-    try { saved = localStorage.getItem('theme'); } catch (_) {}
-    applyTheme(saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
-    themeToggle.addEventListener('click', () => {
-        const dark = !document.body.classList.contains('dark-mode');
-        applyTheme(dark);
-        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (_) {}
+    skillBars.forEach(bar => {
+        bar.style.width = '0%';
+        skillObserver.observe(bar);
     });
 
-    // ---------- Smooth anchor scroll ----------
-    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-        const t = $(a.getAttribute('href'));
-        if (!t) return;
-        e.preventDefault();
-        window.scrollTo({ top: t.offsetTop - 70, behavior: 'smooth' });
-    }));
+    // ===================================
+    // Mobile Menu
+    // ===================================
 
-    // ---------- Interactive cards: glow follows cursor + 3D tilt ----------
-    if (finePointer && !reduceMotion) {
-        $$('.skill-category, .project-card').forEach(card => {
-            card.addEventListener('pointermove', e => {
-                const r = card.getBoundingClientRect();
-                const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-                card.style.setProperty('--gx', x * 100 + '%');
-                card.style.setProperty('--gy', y * 100 + '%');
-                card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 7}deg) rotateY(${(x - 0.5) * 9}deg) translateY(-6px)`;
-            });
-            card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-        });
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navMenu = document.getElementById('navMenu');
+    const navOverlay = document.getElementById('navOverlay');
 
-        // magnetic buttons & social icons
-        $$('.btn, .social-link, .back-to-top').forEach(el => {
-            el.addEventListener('pointermove', e => {
-                const r = el.getBoundingClientRect();
-                const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-                el.style.translate = `${dx * 0.22}px ${dy * 0.3}px`;
-            });
-            el.addEventListener('pointerleave', () => { el.style.translate = ''; });
+    function openMobileMenu() {
+        mobileToggle.classList.add('active');
+        navMenu.classList.add('active');
+        if (navOverlay) navOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenu() {
+        mobileToggle.classList.remove('active');
+        navMenu.classList.remove('active');
+        if (navOverlay) navOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    if (mobileToggle) {
+        mobileToggle.addEventListener('click', function () {
+            if (navMenu.classList.contains('active')) {
+                closeMobileMenu();
+            } else {
+                openMobileMenu();
+            }
         });
     }
 
-    // ---------- Toast ----------
-    const toast = (msg, ok = true) => {
-        const t = document.createElement('div');
-        t.setAttribute('role', 'status');
-        t.innerHTML = `<i class="fas ${ok ? 'fa-circle-check' : 'fa-circle-exclamation'}"></i> ${msg}`;
-        Object.assign(t.style, {
-            position: 'fixed', left: '50%', bottom: '2rem', transform: 'translate(-50%, 140%)', zIndex: 2000,
-            padding: '.9rem 1.5rem', borderRadius: '999px', font: '600 .95rem var(--font-primary)',
-            background: 'var(--ink)', color: 'var(--lime)', border: '2px solid var(--lime)',
-            boxShadow: '5px 5px 0 var(--ember)', transition: 'transform .6s cubic-bezier(.22,1,.36,1)'
-        });
-        document.body.appendChild(t);
-        requestAnimationFrame(() => requestAnimationFrame(() => t.style.transform = 'translate(-50%, 0)'));
-        setTimeout(() => { t.style.transform = 'translate(-50%, 160%)'; setTimeout(() => t.remove(), 700); }, 3600);
-    };
+    if (navOverlay) {
+        navOverlay.addEventListener('click', closeMobileMenu);
+    }
 
-    // ---------- Contact form ----------
-    const form = $('#contactForm');
-    form?.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const btn = this.querySelector('button[type="submit"]');
-        const original = btn.innerHTML;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-        btn.disabled = true;
-        // Simulated send — replace with Formspree / your backend endpoint
-        setTimeout(() => {
-            toast('Message sent! I\'ll get back to you soon.');
-            this.reset();
-            btn.innerHTML = original;
-            btn.disabled = false;
-        }, 1400);
+    // Close mobile menu when clicking nav links
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+        link.addEventListener('click', closeMobileMenu);
     });
 
-    // ---------- Console easter egg ----------
-    console.log('%c Hey there, curious dev 👋 ', 'background:#ff5a1f;color:#fff;font:700 14px monospace;padding:6px 10px;border-radius:6px');
+    // ===================================
+    // Consolidated Scroll Handler
+    // ===================================
+
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('backToTop');
+    const sections = document.querySelectorAll('section[id]');
+    let ticking = false;
+
+    window.addEventListener('scroll', function () {
+        if (!ticking) {
+            requestAnimationFrame(() => {
+                const scrollY = window.pageYOffset;
+
+                // Navbar scroll effect
+                if (scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+
+                // Back to top visibility
+                if (backToTop) {
+                    if (scrollY > 500) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }
+
+                // Active navigation link
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (scrollY >= sectionTop - 200) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').slice(1) === current) {
+                        link.classList.add('active');
+                    }
+                });
+
+                ticking = false;
+            });
+            ticking = true;
+        }
+    });
+
+    // ===================================
+    // Back to Top
+    // ===================================
+
+    if (backToTop) {
+        backToTop.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    // ===================================
+    // Dark Mode Toggle
+    // ===================================
+
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    const themeIcon = themeToggle.querySelector('i');
+
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    if (currentTheme === 'dark') {
+        body.classList.add('dark-mode');
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+    }
+
+    themeToggle.addEventListener('click', function () {
+        body.classList.toggle('dark-mode');
+
+        if (body.classList.contains('dark-mode')) {
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            themeIcon.classList.remove('fa-sun');
+            themeIcon.classList.add('fa-moon');
+            localStorage.setItem('theme', 'light');
+        }
+    });
+
+    // ===================================
+    // Project Filtering
+    // ===================================
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            const filter = this.getAttribute('data-filter');
+
+            projectCards.forEach((card, index) => {
+                const category = card.getAttribute('data-category') || '';
+                if (filter === 'all' || category.includes(filter)) {
+                    card.classList.remove('hidden');
+                    card.style.animation = `fadeIn 0.5s ease ${index * 0.1}s both`;
+                } else {
+                    card.classList.add('hidden');
+                    card.style.animation = '';
+                }
+            });
+        });
+    });
+
+    // ===================================
+    // Smooth Scroll for Anchor Links
+    // ===================================
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+
+            if (target) {
+                const offsetTop = target.offsetTop - 80;
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // ===================================
+    // Contact Form
+    // ===================================
+
+    const contactForm = document.getElementById('contactForm');
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+
+            // Simulate sending (Replace with Formspree or your backend)
+            setTimeout(() => {
+                alert('Thank you for your message! I will get back to you soon.');
+                this.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 1500);
+        });
+    }
+
+    // ===================================
+    // Analytics Tracking
+    // ===================================
+
+    const resumeLinks = document.querySelectorAll('a[href*="resume"]');
+    resumeLinks.forEach(link => {
+        link.addEventListener('click', function () {
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'download_resume', {
+                    'event_category': 'engagement',
+                    'event_label': 'Resume PDF'
+                });
+            }
+        });
+    });
+
 });
