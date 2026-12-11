@@ -473,23 +473,7 @@ body.dark-mode .hero::before { opacity: .28; }
 }
 
 .hero-particles { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.particle {
-    position: absolute;
-    inline-size: 18px;
-    block-size: 18px;
-    border: 0;
-    opacity: .55;
-    animation: float-shape 16s ease-in-out infinite;
-}
-.particle:nth-child(1) { inset-block-start: 20%; inset-inline-start: 8%; border-radius: 50%; background: var(--lime); }
-.particle:nth-child(2) { inset-block-start: 68%; inset-inline-start: 42%; border-radius: 6px; transform: rotate(45deg); animation-delay: -3s; background: var(--ember); }
-.particle:nth-child(3) { inset-block-start: 28%; inset-inline-end: 12%; border-radius: 50% 0; animation-delay: -6s; inline-size: 28px; block-size: 28px; background: var(--plum); }
-.particle:nth-child(4) { inset-block-end: 14%; inset-inline-end: 24%; border-radius: 50%; animation-delay: -9s; background: var(--ember); }
-.particle:nth-child(5) { inset-block-start: 12%; inset-inline-start: 52%; inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--lime); animation-delay: -2s; }
-@keyframes float-shape {
-    0%, 100% { translate: 0 0; rotate: 0deg; }
-    50% { translate: 30px -50px; rotate: 180deg; }
-}
+.hero-particles canvas { display: block; inline-size: 100%; block-size: 100%; }
 
 .hero-content { position: relative; z-index: 2; max-inline-size: 820px; }
 .hero-greeting {

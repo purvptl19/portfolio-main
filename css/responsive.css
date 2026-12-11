@@ -377,7 +377,7 @@ html {
     .nav-overlay,
     .mobile-toggle,
     .back-to-top,
-    .particle,
+    .hero-particles,
     .scroll-indicator {
         display: none !important;
     }
